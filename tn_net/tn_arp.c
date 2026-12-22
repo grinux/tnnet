@@ -417,6 +417,7 @@ void arp_request(TN_NET * tnet,
 
    bzero((unsigned char *)ea, sizeof (*ea));
    bcopy((unsigned char *)etherbroadcastaddr, (unsigned char *)eh->ether_dhost, MAC_SIZE);
+   bcopy(ni->hw_addr, eh->ether_shost, sizeof(eh->ether_shost));
 
    eh->ether_type = htons(ETHERTYPE_ARP);
    ea->arp_hrd = htons(ARPHRD_ETHER);
