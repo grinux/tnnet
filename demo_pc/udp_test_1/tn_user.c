@@ -23,19 +23,19 @@ SUCH DAMAGE.
 */
 
 #include <string.h>
-#include "../tn_net/cpu_lpc23xx/emac.h"
-#include "../tn_net/cpu_lpc23xx/LPC236x.h"
-#include "../tnkernel/tn.h"
+#include "../../tnnet/cpu_lpc23xx/emac.h"
+#include "../../tnnet/cpu_lpc23xx/LPC236x.h"
+#include "../../tnkernel/tn.h"
 
-#include "../tn_net/tn_net_cfg.h"
-#include "../tn_net/tn_net_types.h"
-#include "../tn_net/tn_net_pcb.h"
-#include "../tn_net/tn_net_mem.h"
-#include "../tn_net/tn_net.h"
-#include "../tn_net/errno.h"
-#include "../tn_net/tn_mbuf.h"
-#include "../tn_net/tn_netif.h"
-#include "../tn_net/tn_socket.h"
+#include "../../tnnet/tn_net_cfg.h"
+#include "../../tnnet/tn_net_types.h"
+#include "../../tnnet/tn_net_pcb.h"
+#include "../../tnnet/tn_net_mem.h"
+#include "../../tnnet/tn_net.h"
+#include "../../tnnet/errno.h"
+#include "../../tnnet/tn_mbuf.h"
+#include "../../tnnet/tn_netif.h"
+#include "../../tnnet/tn_socket.h"
 
 #include "types.h"
 #include "globals.h"

@@ -32,7 +32,7 @@
             <Factory>Workspace</Factory>
             <Session>
               
-            <NodeDict><ExpandedNode>UDP_test_2</ExpandedNode><ExpandedNode>UDP_test_2/tn_net</ExpandedNode></NodeDict></Session>
+            <NodeDict><ExpandedNode>UDP_test_2</ExpandedNode><ExpandedNode>UDP_test_2/tnnet</ExpandedNode></NodeDict></Session>
           </Tab>
         </Tabs>
         
@@ -52,7 +52,7 @@
       
       
       
-    <Pane><Tab><Factory>TextEditor</Factory><Filename>F:\TN_NET\0.9\tn_net\tn_dhcp.c</Filename><XPos>0</XPos><YPos>481</YPos><SelStart>14458</SelStart><SelEnd>14458</SelEnd></Tab><ActiveTab>0</ActiveTab></Pane><ActivePane>0</ActivePane><Sizes><Pane><X>1000000</X><Y>1000000</Y></Pane></Sizes><SplitMode>1</SplitMode></Editor>
+    <Pane><Tab><Factory>TextEditor</Factory><Filename>F:\TN_NET\0.9\tnnet\tn_dhcp.c</Filename><XPos>0</XPos><YPos>481</YPos><SelStart>14458</SelStart><SelEnd>14458</SelEnd></Tab><ActiveTab>0</ActiveTab></Pane><ActivePane>0</ActivePane><Sizes><Pane><X>1000000</X><Y>1000000</Y></Pane></Sizes><SplitMode>1</SplitMode></Editor>
     <Positions>
       
       

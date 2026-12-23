@@ -19,24 +19,24 @@ TST_N  = 7
 
 # =========  Pathes ==============
 
-INCLUDES = -I ./ -I ../../TNKernel
+INCLUDES = -I ./ -I ../../../tnkernel
 
 
 TOOLSROOT = c:/"Program Files"/CodeSourcery/"Sourcery G++ Lite"
 TOOLS     = $(TOOLSROOT)/bin/arm-none-eabi-
 
-PRJPATH  = F:/TN_NET/0.9/GCC/TCP_Test_7
-PRJPATH_MSDOS  = F:\TN_NET\0.9\GCC\TCP_Test_7
+PRJPATH  = $(CURDIR)
+PRJPATH_MSDOS  = $(subst /,\,$(PRJPATH))
 
 DEBUG_MSDOS    = $(PRJPATH_MSDOS)\Debug
 OBJ_CLR        = $(PRJPATH_MSDOS)\OBJ
 
 DEBUG         = $(PRJPATH)/DEBUG
 OBJ           = $(PRJPATH)/OBJ
-TNKERNELPATH  = $(PRJPATH)/../../TNKernel
-TESTFILESPATH = $(PRJPATH)/../../TCP_Test_7
-TNNETFILESPATH = $(PRJPATH)/../../tn_net
-TNNETCPUFILESPATH = $(PRJPATH)/../../tn_net/cpu_lpc23xx
+TNKERNELPATH  = $(PRJPATH)/../../../tnkernel
+TESTFILESPATH = $(PRJPATH)/../../../demo_pc/tcp_test_7
+TNNETFILESPATH = $(PRJPATH)/../../../tnnet
+TNNETCPUFILESPATH = $(PRJPATH)/../../../tnnet/cpu_lpc23xx
 
 
 #===========  Files  ==============
@@ -224,8 +224,8 @@ $(OBJ)/tn_tasks.o: $(TNKERNELPATH)/tn_tasks.c
 $(OBJ)/tn_utils.o: $(TNKERNELPATH)/tn_utils.c
 	$(CC) $(CCOPTS) $(TNKERNELPATH)/tn_utils.c -o $(OBJ)/tn_utils.o
 
-$(OBJ)/tcp_test_7.o: $(TESTFILESPATH)/tcp_test_7.c
-	$(CC) $(CCOPTS) $(TESTFILESPATH)/tcp_test_7.c -o $(OBJ)/tcp_test_7.o
+$(OBJ)/tcp_test_7.o: $(TESTFILESPATH)/TCP_test_7.c
+	$(CC) $(CCOPTS) $(TESTFILESPATH)/TCP_test_7.c -o $(OBJ)/tcp_test_7.o
 $(OBJ)/tn_sprintf.o: $(TESTFILESPATH)/tn_sprintf.c
 	$(CC) $(CCOPTS) $(TESTFILESPATH)/tn_sprintf.c -o $(OBJ)/tn_sprintf.o
 $(OBJ)/tn_user.o: $(TESTFILESPATH)/tn_user.c

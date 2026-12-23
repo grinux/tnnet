@@ -1,10 +1,11 @@
-/* Host regression (MinGW-w64 GCC, from the repository root):
- * gcc -std=c99 -O2 -fwhole-program tests/arp_request.c -o arp_request_test.exe
- * Run arp_request_test.exe. Exit status zero means all checks passed.
+/* Host regression. Build from the repository root with GCC or MinGW-w64.
+ * gcc -std=c99 -O2 -fwhole-program -fno-strict-aliasing -I. tests/host/arp/arp_request.c -o arp_request_test
+ * Run ./arp_request_test on Linux or .\arp_request_test.exe on Windows.
+ * Exit status zero means all checks passed.
  * One translation unit lets GCC discard the unrelated TNKernel dependencies.
  */
 #include <assert.h>
-#include "../tn_net/tn_arp.c"
+#include "tnnet/tn_arp.c"
 
 #ifdef NDEBUG
 #error The test requires assertions

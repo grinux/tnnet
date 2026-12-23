@@ -35,29 +35,29 @@ SUCH DAMAGE.
 
 #include <stdio.h>
 #include <string.h>
-#include "../tn_net/cpu_lpc23xx/LPC236X.h"
+#include "../../tnnet/cpu_lpc23xx/LPC236x.h"
 
-#include "../tnkernel/tn.h"
+#include "../../tnkernel/tn.h"
 
-#include "../tn_net/tn_net_cfg.h"
-#include "../tn_net/tn_net_types.h"
-#include "../tn_net/tn_net_pcb.h"
-#include "../tn_net/tn_net_mem.h"
-#include "../tn_net/tn_ip.h"
-#include "../tn_net/tn_net.h"
-#include "../tn_net/errno.h"
-#include "../tn_net/tn_mbuf.h"
-#include "../tn_net/tn_netif.h"
-#include "../tn_net/tn_net_utils.h"
-#include "../tn_net/bsd_socket.h"
-#include "../tn_net/tn_socket.h"
+#include "../../tnnet/tn_net_cfg.h"
+#include "../../tnnet/tn_net_types.h"
+#include "../../tnnet/tn_net_pcb.h"
+#include "../../tnnet/tn_net_mem.h"
+#include "../../tnnet/tn_ip.h"
+#include "../../tnnet/tn_net.h"
+#include "../../tnnet/errno.h"
+#include "../../tnnet/tn_mbuf.h"
+#include "../../tnnet/tn_netif.h"
+#include "../../tnnet/tn_net_utils.h"
+#include "../../tnnet/bsd_socket.h"
+#include "../../tnnet/tn_socket.h"
 
 #ifdef TN_DHCP
-#include "../tn_net/tn_dhcp.h"
+#include "../../tnnet/tn_dhcp.h"
 #endif
 
-#include "../tn_net/tn_socket_func.h"
-#include "../tn_net/dbg_func.h"
+#include "../../tnnet/tn_socket_func.h"
+#include "../../tnnet/dbg_func.h"
 
 #include "tdtp_err.h"
 #include "types.h"

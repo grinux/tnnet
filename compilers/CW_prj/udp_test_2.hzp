@@ -7,52 +7,52 @@
       <file file_name="startup_hardware_init.s" Name="startup_hardware_init.s" />
       <file file_name="tnkernel_startup_gcc.s" Name="tnkernel_startup_gcc.s" />
       <folder Name="udp_test_2" >
-        <file file_name="../udp_test_2/utils.c" Name="utils.c" />
-        <file file_name="../udp_test_2/tn_sprintf.c" Name="tn_sprintf.c" />
-        <file file_name="../udp_test_2/tn_user.c" Name="tn_user.c" />
-        <file file_name="../udp_test_2/udp_test_2.c" Name="udp_test_2.c" />
-        <file file_name="../UDP_Test_2/tdtp_utils.c" Name="tdtp_utils.c" />
-        <file file_name="../UDP_Test_2/tdtp_cli.c" Name="tdtp_cli.c" />
-        <file file_name="../UDP_Test_2/tdtp_port.c" Name="tdtp_port.c" />
+        <file file_name="../../demo_pc/udp_test_2/utils.c" Name="utils.c" />
+        <file file_name="../../demo_pc/udp_test_2/tn_sprintf.c" Name="tn_sprintf.c" />
+        <file file_name="../../demo_pc/udp_test_2/tn_user.c" Name="tn_user.c" />
+        <file file_name="../../demo_pc/udp_test_2/udp_test_2.c" Name="udp_test_2.c" />
+        <file file_name="../../demo_pc/udp_test_2/tdtp_utils.c" Name="tdtp_utils.c" />
+        <file file_name="../../demo_pc/udp_test_2/tdtp_cli.c" Name="tdtp_cli.c" />
+        <file file_name="../../demo_pc/udp_test_2/tdtp_port.c" Name="tdtp_port.c" />
       </folder>
-      <folder Name="TNKernel" >
-        <file file_name="../TNKernel/tn_utils.c" Name="tn_utils.c" />
-        <file file_name="../TNKernel/tn.c" Name="tn.c" />
-        <file file_name="../TNKernel/tn_dqueue.c" Name="tn_dqueue.c" />
-        <file file_name="../TNKernel/tn_event.c" Name="tn_event.c" />
-        <file file_name="../TNKernel/tn_mem.c" Name="tn_mem.c" />
-        <file file_name="../TNKernel/tn_port.c" Name="tn_port.c" />
-        <file file_name="../TNKernel/tn_sem.c" Name="tn_sem.c" />
-        <file file_name="../TNKernel/tn_tasks.c" Name="tn_tasks.c" />
-        <file file_name="../TNKernel/tn_port_asm.s" Name="tn_port_asm.s" />
+      <folder Name="tnkernel" >
+        <file file_name="../../tnkernel/tn_utils.c" Name="tn_utils.c" />
+        <file file_name="../../tnkernel/tn.c" Name="tn.c" />
+        <file file_name="../../tnkernel/tn_dqueue.c" Name="tn_dqueue.c" />
+        <file file_name="../../tnkernel/tn_event.c" Name="tn_event.c" />
+        <file file_name="../../tnkernel/tn_mem.c" Name="tn_mem.c" />
+        <file file_name="../../tnkernel/tn_port.c" Name="tn_port.c" />
+        <file file_name="../../tnkernel/tn_sem.c" Name="tn_sem.c" />
+        <file file_name="../../tnkernel/tn_tasks.c" Name="tn_tasks.c" />
+        <file file_name="../../tnkernel/tn_port_asm.s" Name="tn_port_asm.s" />
       </folder>
-      <folder Name="tn_net" >
+      <folder Name="tnnet" >
         <folder Name="cpu_lpc23xx" >
-          <file file_name="../tn_net/cpu_lpc23xx/lpc23xx_phy_KS8721.c" Name="lpc23xx_phy_KS8721.c" />
-          <file file_name="../tn_net/cpu_lpc23xx/lpc23xx_int.c" Name="lpc23xx_int.c" />
-          <file file_name="../tn_net/cpu_lpc23xx/lpc23xx_mac.c" Name="lpc23xx_mac.c" />
-          <file file_name="../tn_net/cpu_lpc23xx/lpc23xx_mac_drv.c" Name="lpc23xx_mac_drv.c" />
-          <file file_name="../tn_net/cpu_lpc23xx/lpc23xx_net.c" Name="lpc23xx_net.c" />
+          <file file_name="../../tnnet/cpu_lpc23xx/lpc23xx_phy_KS8721.c" Name="lpc23xx_phy_KS8721.c" />
+          <file file_name="../../tnnet/cpu_lpc23xx/lpc23xx_int.c" Name="lpc23xx_int.c" />
+          <file file_name="../../tnnet/cpu_lpc23xx/lpc23xx_mac.c" Name="lpc23xx_mac.c" />
+          <file file_name="../../tnnet/cpu_lpc23xx/lpc23xx_mac_drv.c" Name="lpc23xx_mac_drv.c" />
+          <file file_name="../../tnnet/cpu_lpc23xx/lpc23xx_net.c" Name="lpc23xx_net.c" />
         </folder>
-        <file file_name="../tn_net/tn_udp.c" Name="tn_udp.c" />
-        <file file_name="../tn_net/in4_cksum.c" Name="in4_cksum.c" />
-        <file file_name="../tn_net/tn_arp.c" Name="tn_arp.c" />
-        <file file_name="../tn_net/tn_icmp.c" Name="tn_icmp.c" />
-        <file file_name="../tn_net/tn_in_pcb.c" Name="tn_in_pcb.c" />
-        <file file_name="../tn_net/tn_ip_input.c" Name="tn_ip_input.c" />
-        <file file_name="../tn_net/tn_ip_output.c" Name="tn_ip_output.c" />
-        <file file_name="../tn_net/tn_mbuf.c" Name="tn_mbuf.c" />
-        <file file_name="../tn_net/tn_net_mem.c" Name="tn_net_mem.c" />
-        <file file_name="../tn_net/tn_net_utils.c" Name="tn_net_utils.c" />
-        <file file_name="../tn_net/tn_sockets.c" Name="tn_sockets.c" />
-        <file file_name="../tn_net/tn_sockets_udp.c" Name="tn_sockets_udp.c" />
-        <file file_name="../tn_net/tn_tcp_input.c" Name="tn_tcp_input.c" />
-        <file file_name="../tn_net/tn_tcp_output.c" Name="tn_tcp_output.c" />
-        <file file_name="../tn_net/tn_tcp_sockets.c" Name="tn_tcp_sockets.c" />
-        <file file_name="../tn_net/tn_tcp_sockets2.c" Name="tn_tcp_sockets2.c" />
-        <file file_name="../tn_net/tn_tcp_subr.c" Name="tn_tcp_subr.c" />
-        <file file_name="../tn_net/tn_tcp_timer.c" Name="tn_tcp_timer.c" />
-        <file file_name="../tn_net/tn_dhcp.c" Name="tn_dhcp.c" />
+        <file file_name="../../tnnet/tn_udp.c" Name="tn_udp.c" />
+        <file file_name="../../tnnet/in4_cksum.c" Name="in4_cksum.c" />
+        <file file_name="../../tnnet/tn_arp.c" Name="tn_arp.c" />
+        <file file_name="../../tnnet/tn_icmp.c" Name="tn_icmp.c" />
+        <file file_name="../../tnnet/tn_in_pcb.c" Name="tn_in_pcb.c" />
+        <file file_name="../../tnnet/tn_ip_input.c" Name="tn_ip_input.c" />
+        <file file_name="../../tnnet/tn_ip_output.c" Name="tn_ip_output.c" />
+        <file file_name="../../tnnet/tn_mbuf.c" Name="tn_mbuf.c" />
+        <file file_name="../../tnnet/tn_net_mem.c" Name="tn_net_mem.c" />
+        <file file_name="../../tnnet/tn_net_utils.c" Name="tn_net_utils.c" />
+        <file file_name="../../tnnet/tn_sockets.c" Name="tn_sockets.c" />
+        <file file_name="../../tnnet/tn_sockets_udp.c" Name="tn_sockets_udp.c" />
+        <file file_name="../../tnnet/tn_tcp_input.c" Name="tn_tcp_input.c" />
+        <file file_name="../../tnnet/tn_tcp_output.c" Name="tn_tcp_output.c" />
+        <file file_name="../../tnnet/tn_tcp_sockets.c" Name="tn_tcp_sockets.c" />
+        <file file_name="../../tnnet/tn_tcp_sockets2.c" Name="tn_tcp_sockets2.c" />
+        <file file_name="../../tnnet/tn_tcp_subr.c" Name="tn_tcp_subr.c" />
+        <file file_name="../../tnnet/tn_tcp_timer.c" Name="tn_tcp_timer.c" />
+        <file file_name="../../tnnet/tn_dhcp.c" Name="tn_dhcp.c" />
       </folder>
     </folder>
     <configuration target_reset_script="LPC210X_ResetWithSRAMVectorsAtZero()" Name="RAM" />

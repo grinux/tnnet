@@ -1554,136 +1554,136 @@
   <group>
     <name>Test files</name>
     <file>
-      <name>$PROJ_DIR$\..\UDP_Test_2\tdtp_cli.c</name>
+      <name>$PROJ_DIR$\..\..\demo_pc\udp_test_2\tdtp_cli.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\UDP_Test_2\tdtp_port.c</name>
+      <name>$PROJ_DIR$\..\..\demo_pc\udp_test_2\tdtp_port.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\UDP_Test_2\tdtp_utils.c</name>
+      <name>$PROJ_DIR$\..\..\demo_pc\udp_test_2\tdtp_utils.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\udp_test_2\tn_sprintf.c</name>
+      <name>$PROJ_DIR$\..\..\demo_pc\udp_test_2\tn_sprintf.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\udp_test_2\tn_user.c</name>
+      <name>$PROJ_DIR$\..\..\demo_pc\udp_test_2\tn_user.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\udp_test_2\udp_test_2.c</name>
+      <name>$PROJ_DIR$\..\..\demo_pc\udp_test_2\udp_test_2.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\udp_test_2\utils.c</name>
+      <name>$PROJ_DIR$\..\..\demo_pc\udp_test_2\utils.c</name>
     </file>
   </group>
   <group>
-    <name>tn_net</name>
+    <name>tnnet</name>
     <group>
       <name>cpu_lpc23xx</name>
       <file>
-        <name>$PROJ_DIR$\..\tn_net\cpu_lpc23xx\lpc23xx_int.c</name>
+        <name>$PROJ_DIR$\..\..\tnnet\cpu_lpc23xx\lpc23xx_int.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\tn_net\cpu_lpc23xx\lpc23xx_mac.c</name>
+        <name>$PROJ_DIR$\..\..\tnnet\cpu_lpc23xx\lpc23xx_mac.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\tn_net\cpu_lpc23xx\lpc23xx_mac_drv.c</name>
+        <name>$PROJ_DIR$\..\..\tnnet\cpu_lpc23xx\lpc23xx_mac_drv.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\tn_net\cpu_lpc23xx\lpc23xx_net.c</name>
+        <name>$PROJ_DIR$\..\..\tnnet\cpu_lpc23xx\lpc23xx_net.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\tn_net\cpu_lpc23xx\lpc23xx_phy_KS8721.c</name>
+        <name>$PROJ_DIR$\..\..\tnnet\cpu_lpc23xx\lpc23xx_phy_KS8721.c</name>
       </file>
     </group>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\in4_cksum.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\in4_cksum.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\tn_arp.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\tn_arp.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\tn_dhcp.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\tn_dhcp.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\tn_icmp.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\tn_icmp.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\tn_in_pcb.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\tn_in_pcb.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\tn_ip_input.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\tn_ip_input.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\tn_ip_output.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\tn_ip_output.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\tn_mbuf.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\tn_mbuf.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\tn_net_mem.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\tn_net_mem.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\tn_net_utils.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\tn_net_utils.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\tn_sockets.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\tn_sockets.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\tn_sockets_udp.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\tn_sockets_udp.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\tn_tcp_input.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\tn_tcp_input.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\tn_tcp_output.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\tn_tcp_output.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\tn_tcp_sockets.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\tn_tcp_sockets.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\tn_tcp_sockets2.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\tn_tcp_sockets2.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\tn_tcp_subr.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\tn_tcp_subr.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\tn_tcp_timer.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\tn_tcp_timer.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\tn_net\tn_udp.c</name>
+      <name>$PROJ_DIR$\..\..\tnnet\tn_udp.c</name>
     </file>
   </group>
   <group>
-    <name>TNKernel</name>
+    <name>tnkernel</name>
     <file>
-      <name>$PROJ_DIR$\..\TNKernel\tn.c</name>
+      <name>$PROJ_DIR$\..\..\tnkernel\tn.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\TNKernel\tn_dqueue.c</name>
+      <name>$PROJ_DIR$\..\..\tnkernel\tn_dqueue.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\TNKernel\tn_event.c</name>
+      <name>$PROJ_DIR$\..\..\tnkernel\tn_event.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\TNKernel\tn_mem.c</name>
+      <name>$PROJ_DIR$\..\..\tnkernel\tn_mem.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\TNKernel\tn_mutex.c</name>
+      <name>$PROJ_DIR$\..\..\tnkernel\tn_mutex.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\TNKernel\tn_port.c</name>
+      <name>$PROJ_DIR$\..\..\tnkernel\tn_port.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\TNKernel\tn_port_asm.s79</name>
+      <name>$PROJ_DIR$\..\..\tnkernel\tn_port_asm.s79</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\TNKernel\tn_sem.c</name>
+      <name>$PROJ_DIR$\..\..\tnkernel\tn_sem.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\TNKernel\tn_tasks.c</name>
+      <name>$PROJ_DIR$\..\..\tnkernel\tn_tasks.c</name>
     </file>
     <file>
-      <name>$PROJ_DIR$\..\TNKernel\tn_utils.c</name>
+      <name>$PROJ_DIR$\..\..\tnkernel\tn_utils.c</name>
     </file>
   </group>
 </project>

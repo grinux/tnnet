@@ -19,24 +19,24 @@ TST_N  = 1
 
 # =========  Pathes ==============
 
-INCLUDES = -I ./ -I ../../TNKernel
+INCLUDES = -I ./ -I ../../../tnkernel
 
 
 TOOLSROOT = c:/"Program Files"/CodeSourcery/"Sourcery G++ Lite"
 TOOLS     = $(TOOLSROOT)/bin/arm-none-eabi-
 
-PRJPATH  = F:/TN_NET/0.9/GCC/HTTP_Test_1
-PRJPATH_MSDOS  = F:\TN_NET\0.9\GCC\HTTP_Test_1
+PRJPATH  = $(CURDIR)
+PRJPATH_MSDOS  = $(subst /,\,$(PRJPATH))
 
 DEBUG_MSDOS    = $(PRJPATH_MSDOS)\Debug
 OBJ_CLR        = $(PRJPATH_MSDOS)\OBJ
 
 DEBUG         = $(PRJPATH)/DEBUG
 OBJ           = $(PRJPATH)/OBJ
-TNKERNELPATH  = $(PRJPATH)/../../TNKernel
-TESTFILESPATH = $(PRJPATH)/../../HTTP_Test_1
-TNNETFILESPATH = $(PRJPATH)/../../tn_net
-TNNETCPUFILESPATH = $(PRJPATH)/../../tn_net/cpu_lpc23xx
+TNKERNELPATH  = $(PRJPATH)/../../../tnkernel
+TESTFILESPATH = $(PRJPATH)/../../../demo_pc/http_test_1
+TNNETFILESPATH = $(PRJPATH)/../../../tnnet
+TNNETCPUFILESPATH = $(PRJPATH)/../../../tnnet/cpu_lpc23xx
 
 
 #===========  Files  ==============
@@ -225,8 +225,8 @@ $(OBJ)/tn_tasks.o: $(TNKERNELPATH)/tn_tasks.c
 	$(CC) $(CCOPTS) $(TNKERNELPATH)/tn_tasks.c -o $(OBJ)/tn_tasks.o
 $(OBJ)/tn_utils.o: $(TNKERNELPATH)/tn_utils.c
 	$(CC) $(CCOPTS) $(TNKERNELPATH)/tn_utils.c -o $(OBJ)/tn_utils.o
-$(OBJ)/http_test_1.o: $(TESTFILESPATH)/http_test_1.c
-	$(CC) $(CCOPTS) $(TESTFILESPATH)/http_test_1.c -o $(OBJ)/http_test_1.o
+$(OBJ)/http_test_1.o: $(TESTFILESPATH)/HTTP_test_1.c
+	$(CC) $(CCOPTS) $(TESTFILESPATH)/HTTP_test_1.c -o $(OBJ)/http_test_1.o
 $(OBJ)/tn_httpd.o: $(TESTFILESPATH)/tn_httpd.c
 	$(CC) $(CCOPTS) $(TESTFILESPATH)/tn_httpd.c -o $(OBJ)/tn_httpd.o
 $(OBJ)/tn_sprintf.o: $(TESTFILESPATH)/tn_sprintf.c

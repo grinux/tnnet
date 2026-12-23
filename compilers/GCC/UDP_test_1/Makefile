@@ -19,24 +19,24 @@ TST_N  = 1
 
 # =========  Pathes ==============
 
-INCLUDES = -I ./ -I ../../TNKernel
+INCLUDES = -I ./ -I ../../../tnkernel
 
 
 TOOLSROOT = c:/"Program Files"/CodeSourcery/"Sourcery G++ Lite"
 TOOLS     = $(TOOLSROOT)/bin/arm-none-eabi-
 
-PRJPATH  = F:/TN_NET/0.9/GCC/UDP_Test_1
-PRJPATH_MSDOS  = F:\TN_NET\0.9\GCC\UDP_Test_1
+PRJPATH  = $(CURDIR)
+PRJPATH_MSDOS  = $(subst /,\,$(PRJPATH))
 
 DEBUG_MSDOS    = $(PRJPATH_MSDOS)\Debug
 OBJ_CLR        = $(PRJPATH_MSDOS)\OBJ
 
 DEBUG         = $(PRJPATH)/DEBUG
 OBJ           = $(PRJPATH)/OBJ
-TNKERNELPATH  = $(PRJPATH)/../../TNKernel
-TESTFILESPATH = $(PRJPATH)/../../UDP_Test_1
-TNNETFILESPATH = $(PRJPATH)/../../tn_net
-TNNETCPUFILESPATH = $(PRJPATH)/../../tn_net/cpu_lpc23xx
+TNKERNELPATH  = $(PRJPATH)/../../../tnkernel
+TESTFILESPATH = $(PRJPATH)/../../../demo_pc/udp_test_1
+TNNETFILESPATH = $(PRJPATH)/../../../tnnet
+TNNETCPUFILESPATH = $(PRJPATH)/../../../tnnet/cpu_lpc23xx
 
 
 #===========  Files  ==============
