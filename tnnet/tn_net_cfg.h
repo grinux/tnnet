@@ -47,6 +47,16 @@
 #define  IFACE1_RX_QUEUE_SIZE          16
 #define  IFACE1_TX_QUEUE_SIZE          16
 
+// Max pending packets per unresolved address. Keep the newest on overflow.
+// Each extra slot costs one pointer per ARP entry and can retain an mbuf chain.
+// Use the same value in all translation units.
+#ifndef TN_ARP_QUEUE_DEPTH
+#define TN_ARP_QUEUE_DEPTH 1
+#endif
+#if TN_ARP_QUEUE_DEPTH < 1
+#error TN_ARP_QUEUE_DEPTH must be positive
+#endif
+
 //--- Protocols
 
      //-- DHCP

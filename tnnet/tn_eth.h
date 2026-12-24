@@ -169,16 +169,19 @@ struct ether_arp
 #pragma pack(push, 1)
 #endif
 
-struct _TN_ARPENTRY            //-- 20 bytes
+struct _TN_ARPENTRY
 {
    unsigned int rt_expire;           //-- 4
-   TN_MBUF * la_hold;                //-- 4  mbuf to send(only last)
+   TN_MBUF * la_hold;                //-- 4  oldest pending packet
  //---
    struct in__addr itaddr;           //-- 4
    unsigned char mac_addr[MAC_SIZE]; //-- 6
  //---
    unsigned char flags;              //-- 1
    unsigned char la_asked;           //-- 1  counter Num arp req send to calc pause
+#if TN_ARP_QUEUE_DEPTH > 1
+   TN_MBUF * la_extra[TN_ARP_QUEUE_DEPTH - 1];  //-- FIFO after la_hold
+#endif
 } __pkt_struct;
 
 typedef struct _TN_ARPENTRY TN_ARPENTRY;

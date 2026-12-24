@@ -177,6 +177,70 @@ void arp_init(TN_NETIF * ni,
 }
 
 //----------------------------------------------------------------------------
+// All queue operations run with ARP_LOCK held. Keep the original first
+// slot and a compact tail so depth one needs no extra storage or counter.
+static void arp_enqueue(TN_NET * tnet, TN_ARPENTRY * entry, TN_MBUF * mb)
+{
+#if TN_ARP_QUEUE_DEPTH > 1
+   int i;
+   if(entry->la_hold != NULL)
+   {
+      for(i = 0; i < TN_ARP_QUEUE_DEPTH - 1; ++i)
+      {
+         if(entry->la_extra[i] == NULL)
+         {
+            entry->la_extra[i] = mb;
+            return;
+         }
+      }
+
+      m_freem(tnet, entry->la_hold);
+      entry->la_hold = entry->la_extra[0];
+      for(i = 1; i < TN_ARP_QUEUE_DEPTH - 1; ++i)
+         entry->la_extra[i - 1] = entry->la_extra[i];
+      entry->la_extra[TN_ARP_QUEUE_DEPTH - 2] = mb;
+      return;
+   }
+#else
+   if(entry->la_hold != NULL)
+      m_freem(tnet, entry->la_hold);
+#endif
+   entry->la_hold = mb;
+}
+
+// A NULL interface discards the queue on eviction or expiry. Otherwise
+// submit in order before another sender can observe the resolved entry.
+static void arp_drain(TN_NET * tnet, TN_ARPENTRY * entry, TN_NETIF * ni)
+{
+   TN_MBUF * mb = entry->la_hold;
+#if TN_ARP_QUEUE_DEPTH > 1
+   int i = 0;
+#endif
+
+   entry->la_hold = NULL;
+   while(mb != NULL)
+   {
+      if(ni == NULL)
+         m_freem(tnet, mb);
+      else
+      {
+         // The slot is already clear. add_eth_header frees mb on failure.
+         mb = add_eth_header(tnet, mb, entry->mac_addr, ni->hw_addr, ETHERTYPE_IP);
+         if(mb != NULL)
+            ni->drv_wr(tnet, ni, mb);
+      }
+#if TN_ARP_QUEUE_DEPTH > 1
+      if(i == TN_ARP_QUEUE_DEPTH - 1)
+         break;
+      mb = entry->la_extra[i];
+      entry->la_extra[i++] = NULL;
+#else
+      break;
+#endif
+   }
+}
+
+//----------------------------------------------------------------------------
 // mb->m_data points to the Ethernet header
 // Rx mbuf is big enough to fit 'struct ether_arp'
 //----------------------------------------------------------------------------
@@ -185,13 +249,11 @@ void arp_input(TN_NET * tnet, TN_NETIF * ni, struct mbuf * mb)
    struct ether_header * eh;
    struct ether_arp * ea;
    TN_ARPENTRY * arpe;
-   TN_MBUF * mb0;
    struct in__addr isaddr;
    struct in__addr itaddr;
    struct in__addr myaddr;
    int op;
 
-   mb0 = NULL;
    if(mb->m_tlen < sizeof(struct ether_arp))   // drop short packets
    {
        m_freem(tnet, mb);
@@ -246,20 +308,7 @@ void arp_input(TN_NET * tnet, TN_NETIF * ni, struct mbuf * mb)
          arpe->rt_expire = tn_time_sec() + ARP_TIME_KEEP;
          arpe->la_asked = 0;
 
-         if(arpe->la_hold) //-- Have data to send
-         {
-            mb0 = add_eth_header(tnet,
-                                 arpe->la_hold,   //-- mbuf to send
-                                 arpe->mac_addr,  //-- Ethernet dst - Net order
-                                 ni->hw_addr,     //-- Ethernet src - Net order
-                                 ETHERTYPE_IP);   //-- Ethernet type- Host order
-            //-- Data to send - to Ethernet driver
-            if(mb0 != NULL)
-            {
-               arpe->la_hold = NULL;
-               ni->drv_wr(tnet, ni, mb0);
-            }
-         }
+         arp_drain(tnet, arpe, ni);
       }
 
       ARP_UNLOCK
@@ -358,16 +407,9 @@ int arp_resolve(TN_NET * tnet,
       return TRUE;
    }
 
-   //--- If we are here - we didn't solved the entry (includes new entry)
-                                               //-- with status ARP_PENDING
-
-   //-- This is an arptab entry, but there is no Ethernet address
-   //-- response (yet).  Replace the held 'mbuf' with this latest one.
-
-   if(arpe->la_hold)
-      m_freem(tnet, arpe->la_hold);
-   arpe->la_hold = mb;
-
+   // A previously solved entry may have expired since the last timer pass.
+   arpe->flags = (arpe->flags & ~ARP_STATE_MASK) | ARP_PENDING;
+   arp_enqueue(tnet, arpe, mb);
    if(arpe->la_asked == 0 || arpe->rt_expire != tn_time_sec())
    {
       arpe->rt_expire = tn_time_sec();
@@ -514,9 +556,7 @@ static TN_ARPENTRY * arp_lookup(TN_NET * tnet,
 
       arpe->rt_expire = tn_time_sec();
 
-      if(arpe->la_hold)
-         m_freem(tnet, arpe->la_hold);
-      arpe->la_hold = NULL;
+      arp_drain(tnet, arpe, NULL);
 
       arpe->itaddr.s__addr = ip_to_find;
       s_memset(arpe->mac_addr, 0, MAC_SIZE);
@@ -557,11 +597,10 @@ void arp_timer_func(TN_NETINFO * tneti, int cnt)
          {
             arpe = &ni->arp_arr[i];
             time_sec = tn_time_sec();
-            if(arpe->rt_expire && arpe->rt_expire <= time_sec)
+            if((arpe->rt_expire || arpe->la_hold) && arpe->rt_expire <= time_sec)
             {
               //-- Free Entry
-               if(arpe->la_hold)
-                  m_freem(tneti->tnet, arpe->la_hold);
+               arp_drain(tneti->tnet, arpe, NULL);
                s_memset(arpe, 0, sizeof(TN_ARPENTRY));
             }
          }
