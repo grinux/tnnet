@@ -279,6 +279,18 @@ void in_pcbdetach(TN_NET * tnet, struct inpcb * inp)
 
    remque(inp);
 
+   /* Each interface can cache a PCB from the shared TCP list. */
+   if(inp->inp_head == &tnet->tcb)
+   {
+      TN_NETIF * ni;
+
+      for(ni = tnet->netif_list; ni != NULL; ni = ni->next)
+      {
+         if(ni->tcp_last_inpcb == inp)
+            ni->tcp_last_inpcb = NULL;
+      }
+   }
+
    tn_net_free_min(tnet, (void*)inp); // Yes
 }
 
